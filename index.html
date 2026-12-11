@@ -3,180 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudySnap AI — Turn Notes & PDFs into Instant Study Guides</title>
-  <script src="https://tailwindcss.com"></script>
+  <title>StudySnap AI — Instant Study Guides</title>
   <script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .badge { background: var(--card); padding: 6px 12px; border-radius: 999px; font-size: 14px; color: var(--accent); }
+    .card { background: var(--card); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; background: #0f172a; color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 10px; margin: 8px 0 14px; }
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { background: var(--accent); color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    #output { white-space: pre-wrap; line-height: 1.6; }
+    .review { border-top: 1px solid #334155; padding-top: 10px; margin-top: 10px; }
+  </style>
 </head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>⚡ StudySnap AI</strong>
+      <span class="badge" id="visit-counter">👀 Live Counter Ready</span>
+    </header>
 
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-10">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="text-2xl">⚡</span>
-        <span class="font-bold text-xl tracking-tight text-white">StudySnap <span class="text-indigo-400">AI</span></span>
-      </div>
-      <div class="flex items-center gap-2">
-        <span id="visitorBadge" class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full">👀 Loading visits...</span>
-        <span class="hidden sm:inline text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full">Free Student Tool</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 py-10">
-    <div class="text-center mb-8">
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">
-        Study Smarter in Seconds, Not Hours.
-      </h1>
-      <p class="text-slate-400 text-lg max-w-2xl mx-auto">
-        Upload your lecture PDF or paste your class notes. Get instant summaries, flashcards, and practice quizzes powered by AI.
-      </p>
-    </div>
-
-    <div class="bg-slate-900/80 border border-indigo-500/30 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="text-xs text-slate-300">
-        🔑 <strong>Free AI Engine:</strong> Paste your free Google Gemini API Key once (saved privately in your browser).
-        <a href="https://google.com" target="_blank" class="text-indigo-400 underline ml-1">Get free key →</a>
-      </div>
-      <input id="apiKeyInput" type="password" placeholder="Paste Gemini API Key (AIza...)" class="w-full sm:w-64 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500" />
-    </div>
-
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="mb-5">
-        <label class="block text-sm font-medium text-slate-300 mb-2">1. Upload a Lecture PDF (up to 4MB)</label>
-        <input id="pdfInput" type="file" accept="application/pdf" class="block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer bg-slate-950 border border-slate-800 rounded-lg p-2" />
-      </div>
-
-      <div class="mb-6">
-        <label class="block text-sm font-medium text-slate-300 mb-2">Or Paste Your Notes Directly</label>
-        <textarea id="notesInput" rows="5" placeholder="Paste lecture notes, textbook chapters, or essay topics here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500"></textarea>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <button onclick="analyze('summary')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
-          📝 Summarize Notes
-        </button>
-        <button onclick="analyze('flashcards')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
-          🃏 Create Flashcards
-        </button>
-        <button onclick="analyze('quiz')" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
-          🎯 Practice Quiz
-        </button>
+    <div class="card">
+      <h1>Study Smarter in Seconds</h1>
+      <p style="color:var(--muted)">Paste your free Google Gemini API key once (stored locally in your browser) and turn notes into study guides.</p>
+      <input type="password" id="apiKey" placeholder="Paste Gemini API Key..." />
+      <textarea id="notes" rows="7" placeholder="Paste your lecture notes here..."></textarea>
+      <div class="btns">
+        <button onclick="runAI('Summarize these notes clearly with bullet points')">📝 Summarize</button>
+        <button onclick="runAI('Create 8 Q&A flashcards from these notes')">🃏 Flashcards</button>
+        <button onclick="runAI('Create a 5-question multiple choice quiz with answers')">🎯 Practice Quiz</button>
       </div>
     </div>
 
-    <div id="loading" class="hidden text-center py-10">
-      <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-indigo-500 border-t-transparent mb-3"></div>
-      <p class="text-slate-400">Analyzing your study material with AI...</p>
+    <div class="card" id="resultCard" style="display:none">
+      <h2>Study Guide</h2>
+      <div id="output"></div>
     </div>
 
-    <div id="resultBox" class="hidden mt-8 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
-        <h2 id="resultTitle" class="text-lg font-bold text-indigo-400">Study Guide</h2>
-        <button onclick="copyResult()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg">Copy Result</button>
-      </div>
-      <div id="resultContent" class="whitespace-pre-wrap text-slate-200 leading-relaxed text-sm sm:text-base"></div>
+    <div class="card">
+      <h2>⭐ Student Reviews</h2>
+      <select id="stars">
+        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+        <option value="4">⭐⭐⭐⭐ (4/5)</option>
+        <option value="3">⭐⭐⭐ (3/5)</option>
+      </select>
+      <input type="text" id="revText" placeholder="Write a short review..." />
+      <button onclick="addReview()">Post Review</button>
+      <div id="reviewsList"></div>
     </div>
-
-    <!-- Student Reviews & 1-5 Star Rating Section -->
-    <section class="mt-12 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-slate-800 pb-4">
-        <div>
-          <h2 class="text-xl font-bold text-white">⭐ Student Reviews & Feedback</h2>
-          <p class="text-xs text-slate-400">Did StudySnap AI help you study? Rate us from 1 to 5 stars!</p>
-        </div>
-        <div id="avgRatingBox" class="text-sm font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-xl">
-          ⭐ 5.0 / 5.0 Rating
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-        <input id="reviewerName" type="text" placeholder="Your name or university (e.g., Alex - UCLA)" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500" />
-        <select id="starSelect" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-amber-400 font-semibold focus:outline-none focus:border-indigo-500">
-          <option value="5">⭐⭐⭐⭐⭐ (5/5 - Amazing!)</option>
-          <option value="4">⭐⭐⭐⭐ (4/5 - Very Helpful)</option>
-          <option value="3">⭐⭐⭐ (3/5 - Good)</option>
-          <option value="2">⭐⭐ (2/5 - Needs Work)</option>
-          <option value="1">⭐ (1/5 - Not Helpful)</option>
-        </select>
-      </div>
-
-      <textarea id="reviewText" rows="2" placeholder="Write a short comment about how StudySnap helped with your exams or notes..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500 mb-3"></textarea>
-
-      <button onclick="submitReview()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition">
-        Post Review
-      </button>
-
-      <div id="reviewsList" class="mt-6 space-y-3"></div>
-    </section>
-  </main>
-
-  <footer class="text-center text-slate-600 text-xs py-8 border-t border-slate-900 mt-12">
-    StudySnap AI © 2026 • Built for Students Worldwide
-  </footer>
+  </div>
 
   <script>
-    // Live Visitor Counter
-    fetch('https://counterapi.dev')
+    const keyInput = document.getElementById('apiKey');
+    keyInput.value = localStorage.getItem('gemini_key') || '';
+    keyInput.addEventListener('change', () => localStorage.setItem('gemini_key', keyInput.value.trim()));
+
+    fetch('https://goatcounter.com' + encodeURIComponent(location.pathname) + '.json')
       .then(r => r.json())
-      .then(d => {
-        document.getElementById('visitorBadge').textContent = `👀 ${d.count || 1} Student Visits`;
-      })
-      .catch(() => {
-        document.getElementById('visitorBadge').textContent = '👀 Live Global Tool';
-      });
+      .then(d => { document.getElementById('visit-counter').textContent = '👀 ' + d.count + ' Visits'; })
+      .catch(() => {});
 
-    const keyInput = document.getElementById('apiKeyInput');
-    keyInput.value = localStorage.getItem('gemini_api_key') || '';
-    keyInput.addEventListener('input', () => localStorage.setItem('gemini_api_key', keyInput.value.trim()));
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+    async function runAI(task) {
+      const key = keyInput.value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      if (!key || !notes) return alert('Please add both your API key and notes.');
+      const out = document.getElementById('output');
+      document.getElementById('resultCard').style.display = 'block';
+      out.textContent = 'Analyzing with AI...';
+      try {
+        const res = await fetch('https://googleapis.com' + encodeURIComponent(key), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: task + ':\n\n' + notes }] }] })
+        });
+        const data = await res.json();
+        out.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
+      } catch (e) { out.textContent = 'Error connecting to Gemini API.'; }
     }
 
-    async function analyze(mode) {
-      const apiKey = keyInput.value.trim();
-      const pdfFile = document.getElementById('pdfInput').files[0];
-      const text = document.getElementById('notesInput').value.trim();
-
-      if (!apiKey) {
-        alert('Please paste your free Google Gemini API Key in the top bar first!');
-        return;
-      }
-      if (!pdfFile && !text) {
-        alert('Please upload a PDF or paste some notes first!');
-        return;
-      }
-
-      document.getElementById('loading').classList.remove('hidden');
-      document.getElementById('resultBox').classList.add('hidden');
-
-      try {
-        const prompts = {
-          summary: "You are StudySnap AI. Summarize these study notes into clear, punchy bullet points and key takeaways for a college student. Keep it structured and easy to memorize.",
-          flashcards: "You are StudySnap AI. Create 8 high-yield study flashcards from these notes. Format strictly as 'Q: [Question] | A: [Concise Answer]' on each line.",
-          quiz: "You are StudySnap AI. Create 5 multiple-choice exam questions from these notes with 4 options (A, B, C, D) and clearly mark the correct answer at the bottom of each question."
-        };
-
-        const parts = [{ text: prompts[mode] || prompts.summary }];
-
-        if (pdfFile) {
-          if (pdfFile.size > 4 * 1024 * 1024) {
-            alert('Please upload a PDF smaller than 4MB.');
-            document.getElementById('loading').classList.add('hidden');
-            return;
-          }
-          const pdfBase64 = await fileToBase64(pdfFile);
-          parts.push({ inlineData: { mimeType: "application/pdf", data: pdfBase64 } });
-        } else {
-          parts.push({ text: "\n\nStudy Material:\n" + text });
-        }
-
-        const res = await fetch(
-          `https://googleapis.com{apiKey}`,
-          {
-            method: 'POST',
+    function addReview() {
+      const text = document.getElementById('revText').value.trim();
+      if (!text) return;
+      const stars = '⭐'.repeat(Number(document.getElementById('stars').value));
+      const div = document.createElement('div');
+      div.className = 'review';
+      div.textContent = stars + ' — ' + text;
+      document.getElementById('reviewsList').prepend(div);
+      document.getElementById('revText').value = '';
+    }
+  </script>
+</body>
+</html>
