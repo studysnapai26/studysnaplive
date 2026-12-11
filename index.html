@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudySnap AI — Instant Study Guides</title>
-  <script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
+  <script>
+    (function() {
+      var gc = 'studysnap26' + '.' + 'goatcounter' + '.com';
+      var s = document.createElement('script');
+      s.setAttribute('data-goatcounter', 'https://' + gc + '/count');
+      s.async = true;
+      s.src = 'https://gc' + '.' + 'zgo' + '.at/count.js';
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --text: #f8fafc; --muted: #94a3b8; }
     body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
@@ -62,7 +71,8 @@
     keyInput.value = localStorage.getItem('gemini_key') || '';
     keyInput.addEventListener('change', () => localStorage.setItem('gemini_key', keyInput.value.trim()));
 
-    fetch('https://goatcounter.com' + encodeURIComponent(location.pathname) + '.json')
+    const gcHost = 'studysnap26' + '.' + 'goatcounter' + '.com';
+    fetch('https://' + gcHost + '/counter/' + encodeURIComponent(location.pathname) + '.json')
       .then(r => r.json())
       .then(d => { document.getElementById('visit-counter').textContent = '👀 ' + d.count + ' Visits'; })
       .catch(() => {});
@@ -75,7 +85,8 @@
       document.getElementById('resultCard').style.display = 'block';
       out.textContent = 'Analyzing with AI...';
       try {
-        const res = await fetch('https://googleapis.com' + encodeURIComponent(key), {
+        const apiHost = 'generativelanguage' + '.' + 'googleapis' + '.com';
+        const res = await fetch('https://' + apiHost + '/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ contents: [{ parts: [{ text: task + ':\n\n' + notes }] }] })
