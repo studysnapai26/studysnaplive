@@ -21,6 +21,9 @@
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
     .badge { background: var(--card); padding: 6px 12px; border-radius: 999px; font-size: 14px; color: var(--accent); }
     .card { background: var(--card); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; }
+    .hero-text { flex: 1; min-width: 240px; }
+    .grad-art { width: 140px; height: 140px; flex-shrink: 0; background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, rgba(15,23,42,0) 72%); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     input, textarea, select { width: 100%; box-sizing: border-box; background: #0f172a; color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 10px; margin: 8px 0 14px; }
     .btns { display: flex; gap: 10px; flex-wrap: wrap; }
     button { background: var(--accent); color: #0f172a; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
@@ -37,8 +40,44 @@
     </header>
 
     <div class="card">
-      <h1>Study Smarter in Seconds</h1>
-      <p style="color:var(--muted)">Paste your free Google Gemini API key once (stored locally in your browser) and turn notes into study guides.</p>
+      <div class="hero">
+        <div class="hero-text">
+          <h1 style="margin-top:0">Study Smarter in Seconds</h1>
+          <p style="color:var(--muted); margin-bottom:0">Paste your free Google Gemini API key once (stored locally in your browser) and turn notes into study guides.</p>
+        </div>
+        <div class="grad-art" title="Graduation Success">
+          <svg viewBox="0 0 160 160" width="130" height="130" xmlns="http://w3.org">
+            <!-- Tossed Graduation Cap (Mortarboard) -->
+            <g transform="translate(82, 24) rotate(-18)">
+              <polygon points="0,-12 34,0 0,12 -34,0" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M-16,6 L-16,15 C-16,19 16,19 16,15 L16,6" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="0" y1="0" x2="26" y2="14" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="26" cy="16" r="3" fill="#facc15"/>
+            </g>
+            <!-- Sparkles around cap -->
+            <circle cx="42" cy="22" r="2.5" fill="#38bdf8"/>
+            <circle cx="128" cy="36" r="2.5" fill="#facc15"/>
+            <circle cx="118" cy="14" r="2" fill="#38bdf8"/>
+            <!-- Student Head & Hair -->
+            <circle cx="78" cy="68" r="16" fill="#fcd34d"/>
+            <path d="M62,64 C62,50 94,50 94,64 C90,57 66,57 62,64 Z" fill="#1e1b4b"/>
+            <!-- Happy Smile -->
+            <path d="M73,72 Q78,77 83,72" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+            <!-- Black Graduation Gown (Toga) -->
+            <path d="M46,145 L54,94 C56,87 65,85 78,85 C91,85 100,87 102,94 L110,145 Z" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+            <!-- V-neck Stole / Trim -->
+            <polyline points="67,86 78,108 89,86" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <!-- Raised Celebrating Arms -->
+            <path d="M55,95 L34,64" stroke="#020617" stroke-width="10" stroke-linecap="round"/>
+            <path d="M55,95 L34,64" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="33" cy="62" r="4.5" fill="#fcd34d"/>
+            <path d="M101,95 L122,60" stroke="#020617" stroke-width="10" stroke-linecap="round"/>
+            <path d="M101,95 L122,60" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="123" cy="58" r="4.5" fill="#fcd34d"/>
+          </svg>
+        </div>
+      </div>
+
       <input type="password" id="apiKey" placeholder="Paste Gemini API Key..." />
       <textarea id="notes" rows="7" placeholder="Paste your lecture notes here..."></textarea>
       <div class="btns">
